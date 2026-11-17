@@ -135,8 +135,17 @@ dmypy.json
 .pyre/
 
 Db/Mageco.db
+*.db
+*.db-shm
+*.db-wal
 .project
 MAGECO.log.1
 MAGECO.log.2
 MAGECO.log.3
-Db/Mageco.db
+Certs/
+*.pem
+*.key
+*.crt
+.vscode/settings.json
+graphify-out/
+.mageco/
