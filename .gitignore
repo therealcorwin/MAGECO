@@ -149,3 +149,5 @@ Certs/
 .vscode/settings.json
 graphify-out/
 .mageco/
+/data/
+*code-secours*.txt
