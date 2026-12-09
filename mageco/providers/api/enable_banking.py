@@ -7,9 +7,10 @@ import re
 import secrets
 import time
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, UTC
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
+from collections.abc import Sequence
 from urllib.parse import quote
 
 import jwt
@@ -155,7 +156,7 @@ class EnableBankingClient:
         """
         state_val = state or secrets.token_urlsafe(32)
         valid_until = (
-            datetime.now(timezone.utc) + timedelta(days=valid_days)
+            datetime.now(UTC) + timedelta(days=valid_days)
         ).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
         payload = {

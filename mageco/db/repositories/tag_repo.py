@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sqlite3
-from typing import Sequence
+from collections.abc import Sequence
 
 from mageco.models.transaction import Tag
 
@@ -69,7 +69,7 @@ class TagRepository:
                     FROM transaction_tags tt
                     JOIN tags t ON tt.tag_id = t.id
                     WHERE tt.transaction_id IN ({placeholders})
-                    ORDER BY t.name ASC""",  # noqa: S608
+                    ORDER BY t.name ASC""",  # noqa: S608  # nosec B608
                 chunk,
             ).fetchall()
             for r in rows:

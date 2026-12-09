@@ -42,7 +42,9 @@ class AccountRepository:
             ),
         )
         self.conn.commit()
-        account.id = cursor.lastrowid
+        if cursor.lastrowid is None:
+            raise RuntimeError("Impossible de récupérer l'ID du compte inséré.")
+        account.id = int(cursor.lastrowid)
         return account.id
 
     def update(self, account: Account) -> None:

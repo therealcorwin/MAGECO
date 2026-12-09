@@ -1,7 +1,7 @@
 """Façade et fabrique des fournisseurs de sauvegarde Cloud 100 % distants pour MAGECO."""
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 from .base import CloudBackupProvider, HTTPSOnlyRedirectSession
 from .models import (

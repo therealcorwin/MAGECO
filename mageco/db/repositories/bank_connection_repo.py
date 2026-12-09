@@ -41,7 +41,9 @@ class BankConnectionRepository:
             ),
         )
         self.conn.commit()
-        connection.id = cursor.lastrowid
+        if cursor.lastrowid is None:
+            raise RuntimeError("Impossible de récupérer l'ID de la connexion insérée.")
+        connection.id = int(cursor.lastrowid)
         return connection.id
 
     def update(self, connection: BankConnection) -> None:

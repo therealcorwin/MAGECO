@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import sqlite3
+from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal, QTimer
@@ -723,7 +724,7 @@ class ImportView(QWidget):
 
     def _resolve_provider(self, prov_key, file_path: str):
         """Instancie le fournisseur d'import correspondant à la sélection (ou False si annulé)."""
-        static_factories = {
+        static_factories: dict[str, Callable[[], object]] = {
             "cm": CreditMutuelCSVProvider,
             "sg": SocieteGeneraleCSVProvider,
             "ccf": CCFCSVProvider,
@@ -950,7 +951,7 @@ class ImportView(QWidget):
             if acc_ids:
                 placeholders = ",".join("?" * len(acc_ids))
                 row = self.eb_service.conn.execute(
-                    f"SELECT COUNT(*) as cnt FROM transactions WHERE account_id IN ({placeholders})",  # noqa: S608
+                    f"SELECT COUNT(*) as cnt FROM transactions WHERE account_id IN ({placeholders})",  # noqa: S608  # nosec B608
                     acc_ids,
                 ).fetchone()
                 tx_count = row["cnt"] if row else 0

@@ -377,7 +377,7 @@ class AnalyticsView(QWidget):
             ax.set_yticklabels(labels, color="#E2E2EA", fontsize=9)
             ax.tick_params(axis="x", colors="#CBD5E1")
 
-            for bar, amt in zip(bars, amounts):
+            for bar, amt in zip(bars, amounts, strict=False):
                 ax.text(
                     bar.get_width() + (max(amounts) * 0.015 if amounts else 1),
                     bar.get_y() + bar.get_height() / 2,

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Sequence
+from collections.abc import Sequence
 
 from mageco.models.account import Account
 from mageco.models.transaction import Transaction

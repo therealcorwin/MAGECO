@@ -89,7 +89,9 @@ class CategoryRepository:
             ),
         )
         self.conn.commit()
-        category.id = cursor.lastrowid
+        if cursor.lastrowid is None:
+            raise RuntimeError("Impossible de récupérer l'ID de la catégorie insérée.")
+        category.id = int(cursor.lastrowid)
         return category.id
 
     def update(self, category: Category) -> None:
@@ -306,7 +308,9 @@ class CategoryRepository:
             ),
         )
         self.conn.commit()
-        rule.id = cursor.lastrowid
+        if cursor.lastrowid is None:
+            raise RuntimeError("Impossible de récupérer l'ID de la règle insérée.")
+        rule.id = int(cursor.lastrowid)
         return rule.id
 
     def delete_rule(self, rule_id: int) -> None:

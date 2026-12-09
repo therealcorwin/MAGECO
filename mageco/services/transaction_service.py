@@ -4,7 +4,7 @@ from __future__ import annotations
 import sqlite3
 from datetime import date
 from pathlib import Path
-from typing import Sequence
+from collections.abc import Sequence
 
 from mageco.db.repositories.account_repo import AccountRepository
 from mageco.db.repositories.payee_repo import PayeeRepository
@@ -174,7 +174,7 @@ class TransactionService:
             chunk = ids[i : i + chunk_size]
             placeholders = ",".join("?" * len(chunk))
             rows = self.conn.execute(
-                f"SELECT DISTINCT account_id FROM transactions WHERE id IN ({placeholders})",  # noqa: S608
+                f"SELECT DISTINCT account_id FROM transactions WHERE id IN ({placeholders})",  # noqa: S608  # nosec B608
                 chunk,
             ).fetchall()
             for r in rows:

@@ -15,7 +15,7 @@ import sqlite3
 import threading
 import time
 from pathlib import Path
-from typing import Iterator
+from collections.abc import Iterator
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
@@ -50,7 +50,7 @@ VAULT_ITERATIONS_KEY = "vault_iterations"
 VAULT_KDF_KEY = "vault_kdf"
 VAULT_KDF_PARAMS_KEY = "vault_kdf_params"
 VAULT_VERIFIER_KEY = "vault_verifier"
-VAULT_WRAPPED_DEK_PWD_KEY = "vault_wrapped_dek_pwd"
+VAULT_WRAPPED_DEK_PWD_KEY = "vault_wrapped_dek_pwd"  # noqa: S105  # nosec B105
 
 VAULT_RECOVERY_SALT_KEY = "vault_recovery_salt"
 VAULT_RECOVERY_ITERATIONS_KEY = "vault_recovery_iterations"
@@ -699,6 +699,7 @@ class VaultManager:
 
         kdf_name, iter_str, kdf_params = _resolve_target_kdf(iterations)
         dek = bytearray(os.urandom(32))
+        dek_to_wipe: bytearray | None = dek
         pwd_salt = os.urandom(16)
         rec_salt = os.urandom(16)
         recovery_code = generate_recovery_key()
@@ -738,10 +739,10 @@ class VaultManager:
             with cls._lock:
                 _zero_bytearray(cls._key_buf)
                 cls._key_buf = dek
-                dek = None
+                dek_to_wipe = None
             return recovery_code
         finally:
-            _zero_bytearray(dek)
+            _zero_bytearray(dek_to_wipe)
             _zero_bytearray(kek_pwd)
             _zero_bytearray(kek_rec)
 
@@ -1151,7 +1152,11 @@ class VaultManager:
                 need_meta = raw_meta is not None and not is_encrypted_value(raw_meta)
                 if need_sid or need_meta:
                     enc_sid = _encrypt_with_key(key, raw_sid) if need_sid else raw_sid
-                    enc_meta = _encrypt_with_key(key, raw_meta) if need_meta else raw_meta
+                    enc_meta = (
+                        _encrypt_with_key(key, raw_meta)
+                        if (need_meta and raw_meta is not None)
+                        else raw_meta
+                    )
                     conn.execute(
                         "UPDATE bank_connections SET session_id = ?, accounts_metadata = ? WHERE id = ?",
                         (enc_sid, enc_meta, row_id),

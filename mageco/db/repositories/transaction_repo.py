@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import sqlite3
 from datetime import date
-from typing import Sequence
+from collections.abc import Sequence
 
 from mageco.db.repositories.tag_repo import TagRepository
 from mageco.models.transaction import (
@@ -86,7 +86,7 @@ class TransactionRepository:
         ).fetchone()
         if conflict:
             import hashlib
-            new_hash = hashlib.sha256(f"{new_hash}|#id{tx.id}".encode("utf-8")).hexdigest()
+            new_hash = hashlib.sha256(f"{new_hash}|#id{tx.id}".encode()).hexdigest()
             tx.hash = new_hash
 
         is_split = bool(tx.is_split or tx.splits)
@@ -277,7 +277,7 @@ class TransactionRepository:
             chunk = ids[i : i + _SQLITE_CHUNK_SIZE]
             placeholders = ",".join("?" * len(chunk))
             cursor = self.conn.execute(
-                f"UPDATE transactions SET category_id = ? WHERE id IN ({placeholders})",  # noqa: S608
+                f"UPDATE transactions SET category_id = ? WHERE id IN ({placeholders})",  # noqa: S608  # nosec B608
                 [category_id, *chunk],
             )
             total_updated += cursor.rowcount
@@ -294,15 +294,15 @@ class TransactionRepository:
             chunk = ids[i : i + _SQLITE_CHUNK_SIZE]
             placeholders = ",".join("?" * len(chunk))
             self.conn.execute(
-                f"DELETE FROM transaction_splits WHERE transaction_id IN ({placeholders})",  # noqa: S608
+                f"DELETE FROM transaction_splits WHERE transaction_id IN ({placeholders})",  # noqa: S608  # nosec B608
                 chunk,
             )
             self.conn.execute(
-                f"DELETE FROM transaction_tags WHERE transaction_id IN ({placeholders})",  # noqa: S608
+                f"DELETE FROM transaction_tags WHERE transaction_id IN ({placeholders})",  # noqa: S608  # nosec B608
                 chunk,
             )
             cursor = self.conn.execute(
-                f"DELETE FROM transactions WHERE id IN ({placeholders})",  # noqa: S608
+                f"DELETE FROM transactions WHERE id IN ({placeholders})",  # noqa: S608  # nosec B608
                 chunk,
             )
             total_deleted += cursor.rowcount
@@ -325,7 +325,7 @@ class TransactionRepository:
             chunk = ids[i : i + _SQLITE_CHUNK_SIZE]
             placeholders = ",".join("?" * len(chunk))
             cursor = self.conn.execute(
-                f"UPDATE transactions SET status = ? WHERE id IN ({placeholders})",  # noqa: S608
+                f"UPDATE transactions SET status = ? WHERE id IN ({placeholders})",  # noqa: S608  # nosec B608
                 [status.value, *chunk],
             )
             total_updated += cursor.rowcount
@@ -346,7 +346,7 @@ class TransactionRepository:
                 chunk = ids[i : i + _SQLITE_CHUNK_SIZE]
                 placeholders = ",".join("?" * len(chunk))
                 cursor = self.conn.execute(
-                    f"UPDATE transactions SET review_status = 'APPROVED' WHERE id IN ({placeholders})",  # noqa: S608
+                    f"UPDATE transactions SET review_status = 'APPROVED' WHERE id IN ({placeholders})",  # noqa: S608  # nosec B608
                     chunk,
                 )
                 total_updated += cursor.rowcount
@@ -395,7 +395,7 @@ class TransactionRepository:
             chunk = ids[i : i + _SQLITE_CHUNK_SIZE]
             placeholders = ",".join("?" * len(chunk))
             rows = self.conn.execute(
-                f"SELECT * FROM transaction_splits WHERE transaction_id IN ({placeholders}) ORDER BY id ASC",  # noqa: S608
+                f"SELECT * FROM transaction_splits WHERE transaction_id IN ({placeholders}) ORDER BY id ASC",  # noqa: S608  # nosec B608
                 chunk,
             ).fetchall()
             for r in rows:

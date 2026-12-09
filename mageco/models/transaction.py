@@ -4,7 +4,7 @@ from __future__ import annotations
 import enum
 import hashlib
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date as Date, datetime
 
 
 class TransactionType(enum.Enum):
@@ -86,7 +86,7 @@ class ScheduledTransaction:
     account_id: int
     label: str
     amount: float
-    next_date: date
+    next_date: Date
     frequency: ScheduleFrequency = ScheduleFrequency.MONTHLY
     type: TransactionType = TransactionType.DEBIT
     category_id: int | None = None
@@ -100,13 +100,13 @@ class ScheduledTransaction:
 @dataclass
 class Transaction:
     account_id: int
-    date: date
+    date: Date
     label_raw: str
     amount: float
     type: TransactionType
     id: int | None = None
     category_id: int | None = None
-    value_date: date | None = None
+    value_date: Date | None = None
     label_clean: str | None = None
     currency: str = "EUR"
     reference: str | None = None
@@ -137,8 +137,8 @@ class TransactionFilter:
 
     account_id: int | None = None
     category_id: int | None = None
-    start_date: date | None = None
-    end_date: date | None = None
+    start_date: Date | None = None
+    end_date: Date | None = None
     search_query: str | None = None
     status: TransactionStatus | None = None
     review_status: ReviewStatus | None = None

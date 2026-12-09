@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import base64
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import gzip
 import hashlib
 import io
@@ -13,7 +13,8 @@ from pathlib import Path
 import sqlite3
 import struct
 import tempfile
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -499,7 +500,7 @@ class BackupService:
         comp_algo = (compression or settings.compression or DEFAULT_COMPRESSION).strip().lower()
         payload, actual_comp = _compress_bytes(raw_db, comp_algo)
 
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         stamp = now.strftime("%Y%m%d_%H%M%S")
         encrypted = bool(encrypt_password)
 
@@ -564,7 +565,7 @@ class BackupService:
                         filename=f.name,
                         path=f,
                         size_bytes=st.st_size,
-                        created_at=datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat(),
+                        created_at=datetime.fromtimestamp(st.st_mtime, tz=UTC).isoformat(),
                         compression=meta["compression"],
                         encrypted=bool(meta["encrypted"]),
                         sha256=meta.get("sha256", ""),

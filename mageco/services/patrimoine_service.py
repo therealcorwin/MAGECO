@@ -198,14 +198,20 @@ class PatrimoineService:
         """Calcule la répartition du patrimoine brut par grande classe d'actifs."""
         summary = summary or self.get_summary()
         total = summary.total_assets
-        items = [
-            {"label": "Liquidités (Comptes courants)", "amount": max(0.0, summary.checking_total), "color": "#3B82F6"},
-            {"label": "Épargne sécurisée & Livrets", "amount": max(0.0, summary.savings_total), "color": "#10B981"},
-            {"label": "Investissements (Actions/ETF/Crypto)", "amount": max(0.0, summary.investments_total), "color": "#8B5CF6"},
+        raw_items: list[tuple[str, float, str]] = [
+            ("Liquidités (Comptes courants)", max(0.0, summary.checking_total), "#3B82F6"),
+            ("Épargne sécurisée & Livrets", max(0.0, summary.savings_total), "#10B981"),
+            ("Investissements (Actions/ETF/Crypto)", max(0.0, summary.investments_total), "#8B5CF6"),
         ]
-        for item in items:
-            item["percentage"] = round((item["amount"] / total * 100.0), 1) if total > 0 else 0.0
-        return items
+        return [
+            {
+                "label": label,
+                "amount": amount,
+                "color": color,
+                "percentage": round((amount / total * 100.0), 1) if total > 0 else 0.0,
+            }
+            for label, amount, color in raw_items
+        ]
 
     def refresh_live_quotes(self, timeout: float = 4.0) -> int:
         """

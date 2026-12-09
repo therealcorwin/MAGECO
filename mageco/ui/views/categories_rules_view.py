@@ -40,6 +40,7 @@ class CategoriesRulesView(QWidget):
 
     category_changed = Signal()
     rules_changed = Signal()
+    tree_cats: QTreeWidget
 
     def __init__(self, conn: sqlite3.Connection, parent: QWidget | None = None):
         super().__init__(parent)

@@ -426,6 +426,8 @@ class EnableBankingService:
                 amount = abs(amount)
 
             api_balance = round(amount, 2)
+            if acc.id is None:
+                return None
             self.account_repo.update_balance(acc.id, api_balance)
             acc.balance = api_balance
             return api_balance
@@ -582,6 +584,8 @@ class EnableBankingService:
                     "Initialisation de la synchronisation..."
                 )
             try:
+                if conn.id is None:
+                    continue
                 res = self.sync_connection(conn.id, on_progress=on_progress)
                 results.append(res)
             except Exception as e:

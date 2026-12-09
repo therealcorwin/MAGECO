@@ -36,3 +36,58 @@ packages = [{ include = "mageco" }]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 qt_api = "pyside6"
+
+[tool.coverage.run]
+source = ["mageco"]
+omit = [
+    "mageco/ui/forms/ui_*.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = [
+    "mageco/ui/forms/ui_*.py",
+    "graphify-out",
+]
+
+[tool.ruff.lint]
+select = [
+    "F",    # Pyflakes (bugs, undefined names, unused imports/vars)
+    "E9",   # Runtime syntax / IO errors
+    "B",    # flake8-bugbear (likely bugs & design traps)
+    "S",    # flake8-bandit (full security SAST ruleset)
+    "UP",   # pyupgrade (modern Python 3.11+ idioms)
+    "C4",   # flake8-comprehensions
+]
+ignore = [
+    "S110",  # try-except-pass (used for best-effort Qt widget cleanup)
+    "S112",  # try-except-continue (used when skipping malformed import rows)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",  # assert is expected in pytest
+    "S105",  # test fixtures use synthetic passwords
+    "S106",  # test fixtures pass synthetic password args
+    "S108",  # temporary paths in tests
+]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+exclude = [
+    "^mageco/ui/forms/ui_.*\\.py$",
+]
+
+[tool.bandit]
+targets = ["mageco"]
+exclude_dirs = ["tests", "mageco/ui/forms"]
+skips = ["B110", "B112"]
+

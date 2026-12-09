@@ -490,7 +490,7 @@ def test_dropbox_gdrive_onedrive_webdav_and_s3_sigv4_providers(tmp_path: Path, s
             <d:href>/MAGECO_Backups/{sample.name}</d:href>
             <d:propstat><d:prop><d:getcontentlength>12</d:getcontentlength><d:getlastmodified>Tue, 08 Dec 2026 12:00:00 GMT</d:getlastmodified></d:prop></d:propstat>
           </d:response>
-        </d:multistatus>""".encode("utf-8")
+        </d:multistatus>""".encode()
         p._session = MagicMock()
         p._session.request.side_effect = [
             _mock_response(status_code=207),
@@ -539,7 +539,7 @@ def test_dropbox_gdrive_onedrive_webdav_and_s3_sigv4_providers(tmp_path: Path, s
             <LastModified>2026-12-08T12:00:00.000Z</LastModified>
             <Size>12</Size>
           </Contents>
-        </ListBucketResult>""".encode("utf-8")
+        </ListBucketResult>""".encode()
         p._session = MagicMock()
         p._session.get.side_effect = [
             _mock_response(status_code=200, content=s3_xml),

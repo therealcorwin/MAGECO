@@ -29,7 +29,7 @@ _BANK_KEYWORD_MAP: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 
-def _normalize(text: str) -> str:
+def _normalize(text: str | None) -> str:
     """Normalise une chaîne (minuscules, sans accents, espaces condensés)."""
     if not text:
         return ""

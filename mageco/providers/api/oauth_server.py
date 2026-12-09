@@ -158,7 +158,7 @@ def ensure_self_signed_cert(cert_dir: Path | None = None) -> tuple[Path, Path]:
     if cert_path.is_file() and key_path.is_file():
         try:
             cert = x509.load_pem_x509_certificate(cert_path.read_bytes())
-            now = datetime.datetime.now(datetime.timezone.utc)
+            now = datetime.datetime.now(datetime.UTC)
             if cert.not_valid_after_utc > now + datetime.timedelta(days=1):
                 return cert_path, key_path
         except Exception as e:
@@ -170,7 +170,7 @@ def ensure_self_signed_cert(cert_dir: Path | None = None) -> tuple[Path, Path]:
         key_size=2048,
     )
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     subject = issuer = x509.Name([
         x509.NameAttribute(NameOID.COMMON_NAME, "localhost"),
         x509.NameAttribute(NameOID.ORGANIZATION_NAME, "MAGECO"),

@@ -927,7 +927,7 @@ class TransactionsView(QWidget):
 
     def _on_selection_changed(self):
         """Gère les changements de sélection dans la table (unique ou multiple)."""
-        selected_rows = sorted(list({idx.row() for idx in self.table.selectedIndexes()}))
+        selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
         if not hasattr(self, "current_transactions") or not self.current_transactions:
             self.selected_tx_ids = []
             self.selected_tx_id = None
@@ -963,7 +963,7 @@ class TransactionsView(QWidget):
         if not item:
             return
         row = item.row()
-        selected_rows = sorted(list({idx.row() for idx in self.table.selectedIndexes()}))
+        selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
         if row not in selected_rows:
             self.table.selectRow(row)
             selected_rows = [row]
@@ -1237,7 +1237,7 @@ class TransactionsView(QWidget):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             try:
                 splits = dlg.get_splits()
-                self.tx_service.split_transaction(tx.id, splits)  # type: ignore[arg-type]
+                self.tx_service.split_transaction(tx.id, splits)
                 self.refresh()
                 self.data_modified.emit()
             except ValueError as e:

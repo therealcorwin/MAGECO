@@ -6,7 +6,7 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Sequence
+from collections.abc import Sequence
 
 from mageco.models.account import Account
 from mageco.models.transaction import Transaction, TransactionType
@@ -64,7 +64,7 @@ class CustomCSVMapperProvider(AbstractProvider):
         headers = [f"Col {i + 1} ({h.strip()[:22]})" for i, h in enumerate(rows[0])]
         return headers, rows[1:]
 
-    def import_transactions(self, file_path: Path, account: Account) -> list[Transaction]:
+    def import_transactions(self, file_path: Path | str, account: Account) -> list[Transaction]:
         path = Path(file_path)
         check_import_file_size(path)
         encoding = detect_csv_encoding(path)

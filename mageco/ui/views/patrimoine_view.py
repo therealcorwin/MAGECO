@@ -809,7 +809,7 @@ class PatrimoineView(QWidget):
             )
             return
         loan = self.loan_repo.get_by_id(target_id)
-        if not loan:
+        if not loan or loan.id is None:
             return
 
         accounts = self.account_repo.list_all()

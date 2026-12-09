@@ -1,4 +1,5 @@
-name: Build & Security CI
+name: Build & DevSecOps CI
+
 on:
   push:
     branches:
@@ -6,45 +7,133 @@ on:
       - main
   pull_request:
     types: [opened, synchronize, reopened]
+  schedule:
+    # Weekly Monday 07:00 UTC scan to catch newly disclosed CVEs
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
-    name: Pytest Suite
-    runs-on: ubuntu-latest
+    name: Pytest & Coverage (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install Poetry & Dependencies
+      - name: Install Qt System Libraries (Linux)
+        if: runner.os == 'Linux'
         run: |
-          sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3
+      - name: Install Poetry & Dependencies
+        shell: bash
+        run: |
           pip install poetry
+          poetry check --lock
           poetry install --no-interaction --extras dev
-      - name: Run Pytest
-        run: poetry run pytest -q
+      - name: Run Pytest with Coverage Gate (>= 75%)
+        shell: bash
+        run: |
+          poetry run pytest --cov=mageco --cov-report=term --cov-report=xml --cov-fail-under=75 -q
+      - name: Upload Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.os }}
+          path: coverage.xml
+          if-no-files-found: ignore
 
-  lint-security:
-    name: Lint & Dependency Security
+  quality:
+    name: Code Quality & Typing (Ruff + Mypy)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install Poetry & Dependencies
+      - name: Install Linters & Type Checker
+        run: pip install ruff mypy
+      - name: Ruff Quality & Security Checks
+        run: ruff check mageco tests
+      - name: Mypy Static Type Checking
+        run: mypy mageco
+
+  sast:
+    name: Code Security SAST (Bandit)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Bandit
+        run: pip install "bandit[sarif]"
+      - name: Run Bandit Security Scan
         run: |
-          pip install poetry ruff pip-audit
-          poetry install --no-interaction
-      - name: Ruff Static Checks (Unused imports & Bugs)
-        run: ruff check mageco tests --select F,E9,S102,S105,S307,S608 --ignore S105
-      - name: Pip-Audit Dependency Vulnerabilities
+          bandit -c pyproject.toml -r mageco -ll -f sarif -o bandit-results.sarif
+          bandit -c pyproject.toml -r mageco -ll --format screen
+      - name: Upload Bandit SARIF to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: bandit-results.sarif
+          category: bandit
+
+  secrets:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Gitleaks
+        run: |
+          GITLEAKS_VERSION="8.30.1"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+      - name: Scan Repository for Leaked Secrets
+        run: |
+          gitleaks dir --redact --verbose --report-format sarif --report-path gitleaks-results.sarif --exit-code 1 .
+      - name: Upload Gitleaks SARIF to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: gitleaks-results.sarif
+          category: gitleaks
+
+  dependencies:
+    name: Dependency & Supply Chain Security (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Poetry & pip-audit
+        run: |
+          pip install poetry pip-audit
+          poetry check --lock
+          poetry install --no-interaction --extras dev
+      - name: Audit Locked Dependencies for CVEs
         run: |
           poetry run pip freeze > /tmp/requirements-audit.txt
-          pip-audit -r /tmp/requirements-audit.txt --skip-editable
-
+          pip-audit -r /tmp/requirements-audit.txt --skip-editable --desc on

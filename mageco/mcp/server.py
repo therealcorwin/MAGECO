@@ -9,7 +9,8 @@ import os
 import sqlite3
 import sys
 from datetime import date
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 logger = logging.getLogger(__name__)
 
@@ -354,6 +355,7 @@ class MagecoMCPServer:
             }
 
         try:
+            result: dict[str, Any]
             if method == "initialize":
                 result = {
                     "protocolVersion": "2024-11-05",

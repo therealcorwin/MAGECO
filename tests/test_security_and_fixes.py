@@ -75,12 +75,12 @@ def test_oauth_server_csrf_state_path_and_loopback_hardening():
     server.start_listening()
 
     # 1. Une requête parasite (/favicon.ico) renvoie 404 sans interrompre le serveur
-    fav_resp = requests.get("http://127.0.0.1:8912/favicon.ico")
+    fav_resp = requests.get("http://127.0.0.1:8912/favicon.ico", timeout=5)
     assert fav_resp.status_code == 404
     assert not server.event.is_set()
 
     # 2. Un callback avec un mauvais state CSRF est rejeté en 400
-    bad_resp = requests.get("http://127.0.0.1:8912/callback?code=CODE_X&state=WRONG_STATE")
+    bad_resp = requests.get("http://127.0.0.1:8912/callback?code=CODE_X&state=WRONG_STATE", timeout=5)
     assert bad_resp.status_code == 400
     code, _, err = server.wait_for_callback(timeout=3.0)
     assert code is None

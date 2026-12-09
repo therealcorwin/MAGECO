@@ -1,7 +1,7 @@
 """Clients HTTPS WebDAV et Object Storage compatible Amazon S3 (AWS SigV4)."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 import hashlib
 import hmac
 from pathlib import Path
@@ -88,7 +88,7 @@ class WebDAVCloudProvider(CloudBackupProvider):
             remote_id=fname,
             name=fname,
             size_bytes=local_file.stat().st_size,
-            modified_at=datetime.now(tz=timezone.utc).isoformat(),
+            modified_at=datetime.now(tz=UTC).isoformat(),
             path_display=f"/{sanitize_remote_folder(self.config.remote_folder)}/{fname}",
         )
 
@@ -105,7 +105,7 @@ class WebDAVCloudProvider(CloudBackupProvider):
         resp.raise_for_status()
         entries: list[RemoteBackupEntry] = []
         validate_xml_no_dtd(resp.content, context="WebDAV")
-        root = ET.fromstring(resp.content)
+        root = ET.fromstring(resp.content)  # noqa: S314  # nosec B314
         for response_el in root.findall(".//{DAV:}response"):
             href_el = response_el.find("{DAV:}href")
             if href_el is None or not href_el.text:
@@ -116,7 +116,8 @@ class WebDAVCloudProvider(CloudBackupProvider):
                 continue
             size_el = response_el.find(".//{DAV:}getcontentlength")
             mod_el = response_el.find(".//{DAV:}getlastmodified")
-            size = int(size_el.text) if size_el is not None and (size_el.text or "").isdigit() else 0
+            size_txt = size_el.text if size_el is not None else None
+            size = int(size_txt) if size_txt and size_txt.isdigit() else 0
             modified = (mod_el.text or "").strip() if mod_el is not None else ""
             entries.append(
                 RemoteBackupEntry(
@@ -198,7 +199,7 @@ class S3CompatibleProvider(CloudBackupProvider):
         region = self._region()
         service = "s3"
 
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         amz_date = now.strftime("%Y%m%dT%H%M%SZ")
         date_stamp = now.strftime("%Y%m%d")
 
@@ -238,7 +239,7 @@ class S3CompatibleProvider(CloudBackupProvider):
             ]
         )
 
-        k_date = _hmac_sha256(f"AWS4{secret_key}".encode("utf-8"), date_stamp)
+        k_date = _hmac_sha256(f"AWS4{secret_key}".encode(), date_stamp)
         k_region = _hmac_sha256(k_date, region)
         k_service = _hmac_sha256(k_region, service)
         k_signing = _hmac_sha256(k_service, "aws4_request")
@@ -300,7 +301,7 @@ class S3CompatibleProvider(CloudBackupProvider):
             remote_id=key,
             name=fname,
             size_bytes=len(data),
-            modified_at=datetime.now(tz=timezone.utc).isoformat(),
+            modified_at=datetime.now(tz=UTC).isoformat(),
             path_display=f"s3://{bucket}/{key}",
         )
 
@@ -317,7 +318,7 @@ class S3CompatibleProvider(CloudBackupProvider):
         resp.raise_for_status()
         entries: list[RemoteBackupEntry] = []
         validate_xml_no_dtd(resp.content, context="S3")
-        root = ET.fromstring(resp.content)
+        root = ET.fromstring(resp.content)  # noqa: S314  # nosec B314
         ns = ""
         if root.tag.startswith("{"):
             ns = root.tag.split("}")[0] + "}"
@@ -331,12 +332,13 @@ class S3CompatibleProvider(CloudBackupProvider):
                 continue
             size_el = item.find(f"{ns}Size")
             mod_el = item.find(f"{ns}LastModified")
+            size_txt = size_el.text if size_el is not None else None
             entries.append(
                 RemoteBackupEntry(
                     provider_id=self.config.provider_id,
                     remote_id=key,
                     name=name,
-                    size_bytes=int(size_el.text) if size_el is not None and (size_el.text or "").isdigit() else 0,
+                    size_bytes=int(size_txt) if size_txt and size_txt.isdigit() else 0,
                     modified_at=(mod_el.text or "").strip() if mod_el is not None else "",
                     path_display=f"s3://{bucket}/{key}",
                 )

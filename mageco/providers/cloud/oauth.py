@@ -179,12 +179,12 @@ def refresh_oauth_access_token(
         payload["client_secret"] = csec
 
     if config.provider_id == "google_drive":
-        token_url = "https://oauth2.googleapis.com/token"
+        token_url = "https://oauth2.googleapis.com/token"  # noqa: S105  # nosec B105
     elif config.provider_id == "onedrive":
-        token_url = "https://login.microsoftonline.com/common/oauth2/v2.0/token"
+        token_url = "https://login.microsoftonline.com/common/oauth2/v2.0/token"  # noqa: S105  # nosec B105
         payload["scope"] = "Files.ReadWrite offline_access User.Read"
     elif config.provider_id == "dropbox":
-        token_url = "https://api.dropboxapi.com/oauth2/token"
+        token_url = "https://api.dropboxapi.com/oauth2/token"  # noqa: S105  # nosec B105
     else:
         raise ValueError(f"Renouvellement OAuth2 non pris en charge pour '{config.provider_id}'.")
 

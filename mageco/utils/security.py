@@ -210,7 +210,7 @@ def restrict_path_permissions(path: Path, is_dir: bool = False) -> None:
                 sys_root = os.environ.get("SystemRoot", r"C:\Windows")
                 icacls_exe = Path(sys_root) / "System32" / "icacls.exe"
                 exe = str(icacls_exe) if icacls_exe.is_file() else "icacls"
-                res = subprocess.run(
+                res = subprocess.run(  # noqa: S603  # nosec B603
                     [exe, str(path), "/inheritance:r", "/grant:r", grant_perm],
                     capture_output=True,
                     timeout=3,

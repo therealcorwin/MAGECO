@@ -599,10 +599,11 @@ class MainWindow(QMainWindow):
         self._sync_worker.start()
 
     def _on_global_sync_finished(self, results: list):
-        if getattr(self, "_sync_dialog", None):
+        dlg = getattr(self, "_sync_dialog", None)
+        if dlg is not None:
             try:
-                self._sync_dialog.close()
-                self._sync_dialog.deleteLater()
+                dlg.close()
+                dlg.deleteLater()
             except RuntimeError:
                 pass
             self._sync_dialog = None
@@ -627,10 +628,11 @@ class MainWindow(QMainWindow):
         QMessageBox.information(self, "Synchronisation réussie", msg)
 
     def _on_global_sync_failed(self, err: str):
-        if getattr(self, "_sync_dialog", None):
+        dlg = getattr(self, "_sync_dialog", None)
+        if dlg is not None:
             try:
-                self._sync_dialog.close()
-                self._sync_dialog.deleteLater()
+                dlg.close()
+                dlg.deleteLater()
             except RuntimeError:
                 pass
             self._sync_dialog = None

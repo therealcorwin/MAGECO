@@ -142,7 +142,7 @@ def test_oauth_loopback_server():
 
     # Effectuer une requête GET simulant la redirection de la banque
     callback_url = "http://127.0.0.1:8899/callback?code=AUTH_TEST_CODE_123&state=STATE_XYZ"
-    resp = requests.get(callback_url)
+    resp = requests.get(callback_url, timeout=5)
     assert resp.status_code == 200
     assert "Connexion bancaire validée" in resp.text
 
@@ -206,7 +206,7 @@ def test_oauth_loopback_server_https(tmp_path):
 
     callback_url = "https://127.0.0.1:8901/callback?code=HTTPS_CODE_ABC&state=HTTPS_STATE_DEF"
     # Effectuer la requête HTTPS en fournissant le certificat auto-signé pour validation
-    resp = requests.get(callback_url, verify=str(cert_path))
+    resp = requests.get(callback_url, verify=str(cert_path), timeout=5)
     assert resp.status_code == 200
     assert "Connexion bancaire validée" in resp.text
 

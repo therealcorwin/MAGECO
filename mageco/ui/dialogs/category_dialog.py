@@ -60,8 +60,7 @@ class CategoryDialog(QDialog):
             else (default_parent.color if default_parent and default_parent.color else "#3B82F6")
         )
 
-        is_edit = category is not None
-        title = f"Modifier la catégorie : {category.name}" if is_edit else "Nouvelle catégorie"
+        title = f"Modifier la catégorie : {category.name}" if category is not None else "Nouvelle catégorie"
         self.setWindowTitle(title)
         self.setMinimumWidth(480)
         self.resize(520, 480)
