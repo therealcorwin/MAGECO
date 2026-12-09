@@ -1,7 +1,4 @@
 """Tests unitaires pour l'intégration Enable Banking (Open Banking)."""
-import json
-import sqlite3
-import time
 from datetime import date
 from unittest.mock import MagicMock, patch
 
@@ -460,7 +457,7 @@ def test_service_complete_authorization_with_dict_account_id(db, rsa_key_pem):
     }
 
     with patch("requests.request", return_value=mock_session_resp_no_uid):
-        conn2 = service.complete_authorization("auth-code-cm2", "Crédit Mutuel", "FR")
+        service.complete_authorization("auth-code-cm2", "Crédit Mutuel", "FR")
         acc2 = service.account_repo.get_by_account_number("FR76100000000000099999901")
         assert acc2 is not None
         assert acc2.account_type == AccountType.SAVINGS

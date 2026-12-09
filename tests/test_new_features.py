@@ -5,7 +5,6 @@ from mageco.db.database import Database
 from mageco.db.repositories.account_repo import AccountRepository
 from mageco.db.repositories.category_repo import CategoryRepository
 from mageco.db.repositories.investment_repo import InvestmentRepository
-from mageco.db.repositories.loan_repo import LoanRepository
 from mageco.db.repositories.tag_repo import TagRepository
 from mageco.mcp.server import MagecoMCPServer
 from mageco.models.account import Account, AccountType

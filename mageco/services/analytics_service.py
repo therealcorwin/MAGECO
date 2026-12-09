@@ -126,7 +126,7 @@ class AnalyticsService:
                     WHERE t.amount < 0 AND COALESCE(c.type, '') != 'TRANSFER' {base_excl} {date_filter}
                     GROUP BY label
                     ORDER BY total DESC
-                    LIMIT 15""",
+                    LIMIT 15""",  # noqa: S608
                 params,
             ).fetchall()
         elif dimension == "tag":
@@ -144,7 +144,7 @@ class AnalyticsService:
                     JOIN tags tg ON tg.id = tt.tag_id
                     WHERE t.amount < 0 AND COALESCE(c.type, '') != 'TRANSFER' {base_excl} {date_filter}
                     GROUP BY tg.id
-                    ORDER BY total DESC""",
+                    ORDER BY total DESC""",  # noqa: S608
                 params,
             ).fetchall()
         elif dimension == "parent_category":
@@ -172,7 +172,7 @@ class AnalyticsService:
                     LEFT JOIN categories p ON c.parent_id = p.id
                     WHERE COALESCE(c.type, '') != 'TRANSFER'
                     GROUP BY label
-                    ORDER BY total DESC""",
+                    ORDER BY total DESC""",  # noqa: S608
                 params + params,
             ).fetchall()
         else:
@@ -201,7 +201,7 @@ class AnalyticsService:
                     LEFT JOIN categories p ON c.parent_id = p.id
                     WHERE COALESCE(c.type, '') != 'TRANSFER'
                     GROUP BY COALESCE(c.id, 0)
-                    ORDER BY total DESC""",
+                    ORDER BY total DESC""",  # noqa: S608
                 params + params,
             ).fetchall()
 
@@ -256,7 +256,7 @@ class AnalyticsService:
                   AND COALESCE(t.import_source, '') != 'loan_payment'
                   {date_filter}
                 GROUP BY label
-                ORDER BY total DESC""",
+                ORDER BY total DESC""",  # noqa: S608
             params,
         ).fetchall()
 

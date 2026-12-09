@@ -488,7 +488,6 @@ def test_word_boundary_avoids_subword_false_positives():
     db = setup_fresh_db()
     cat_service = CategorizationService(db.connection)
     cat_repo = CategoryRepository(db.connection)
-    cats = {c.id: c.name for c in cat_repo.list_all()}
     cat_sante = [c.id for c in cat_repo.list_all() if c.name == "Médecin & Pharmacie"][0]
 
     # 1. HAMELIN FRUITS contient "AMELI" mais ne doit PAS être classé en Médecin & Pharmacie

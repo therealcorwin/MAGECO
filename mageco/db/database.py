@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 
 from mageco.utils.paths import (
-    DEFAULT_DB_PATH,
+    DEFAULT_DB_PATH as DEFAULT_DB_PATH,
     ensure_secure_dir,
     get_default_db_path,
 )

@@ -9,7 +9,7 @@ import unicodedata
 
 from mageco.db.repositories.category_repo import CategoryRepository
 from mageco.db.repositories.payee_repo import PayeeRepository
-from mageco.models.category import CategoryRule, MatchType
+from mageco.models.category import Category, CategoryRule, MatchType
 from mageco.models.transaction import Transaction
 from mageco.utils.security import validate_regex_pattern
 

@@ -20,9 +20,7 @@ from mageco.models.loan import LoanDetail
 from mageco.models.transaction import (
     ScheduledTransaction,
     ScheduleFrequency,
-    Transaction,
     TransactionSplit,
-    TransactionType,
 )
 from mageco.providers.api.enable_banking import EnableBankingClient
 from mageco.providers.api.oauth_server import OAuthCallbackServer
@@ -262,7 +260,7 @@ def test_initial_balance_bulk_delete_transfers_loans_and_multicurrency():
     eur_id = acc_repo.create(
         Account(name="Courant EUR", bank_name="SG", account_type=AccountType.CHECKING, initial_balance=2000.0)
     )
-    usd_id = acc_repo.create(
+    acc_repo.create(
         Account(name="Compte USD", bank_name="Revolut", account_type=AccountType.SAVINGS, balance=1000.0, currency="USD")
     )
     loan_acc_id = acc_repo.create(
@@ -271,7 +269,7 @@ def test_initial_balance_bulk_delete_transfers_loans_and_multicurrency():
     assert acc_repo.get_by_id(loan_acc_id).is_on_budget is False
 
     # 1. Salaire +3000€, Courses -200€, et Virement interne (catégorie 70 = Virement interne) -500€
-    tx1 = tx_service.create_manual_transaction(eur_id, date(2026, 11, 5), "Salaire", 3000.0, category_id=50)
+    tx_service.create_manual_transaction(eur_id, date(2026, 11, 5), "Salaire", 3000.0, category_id=50)
     tx2 = tx_service.create_manual_transaction(eur_id, date(2026, 11, 6), "Courses", -200.0, category_id=2)
     tx3 = tx_service.create_manual_transaction(eur_id, date(2026, 11, 7), "Virement épargne", -500.0, category_id=70)
 

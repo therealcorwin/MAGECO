@@ -148,7 +148,7 @@ def test_categorization_service_simulate_label():
     """Vérifie le simulateur de libellé bancaire en direct de CategorizationService."""
     from mageco.db.database import Database
     from mageco.db.repositories.category_repo import CategoryRepository
-    from mageco.models.category import Category, CategoryRule, CategoryType, MatchType
+    from mageco.models.category import CategoryRule, CategoryType, MatchType
     from mageco.services.categorization_service import CategorizationService
 
     db = Database(":memory:")
@@ -239,7 +239,7 @@ def test_category_and_rule_dialogs(qtbot):
     """Vérifie les dialogues de catégorie et de règle (création et validation)."""
     from mageco.db.database import Database
     from mageco.db.repositories.category_repo import CategoryRepository
-    from mageco.models.category import Category, CategoryRule, CategoryType, MatchType
+    from mageco.models.category import MatchType
     from mageco.ui.dialogs.category_dialog import CategoryDeleteDialog, CategoryDialog
     from mageco.ui.dialogs.rule_dialog import RuleEditDialog
 
@@ -1076,7 +1076,7 @@ def test_category_propagation_dialog(qtbot):
     """Test du dialogue de propagation sélective de catégorie avec défilement et cases à cocher."""
     from datetime import date
     from PySide6.QtCore import Qt
-    from mageco.models.transaction import Transaction, TransactionType, TransactionStatus
+    from mageco.models.transaction import Transaction, TransactionType
     from mageco.ui.widgets.propagation_dialog import CategoryPropagationDialog
 
     txs = [
@@ -1238,7 +1238,7 @@ def test_transactions_view_label_tooltip(qtbot):
     )
 
     lbl_raw = "PAIEMENT MOB 1511 TILLIERES SUR — AU P'TIT PAIN CARTE 7146"
-    tx = tx_service.create_manual_transaction(
+    tx_service.create_manual_transaction(
         account_id=acc_id,
         tx_date=date(2026, 11, 15),
         label=lbl_raw,

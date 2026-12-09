@@ -417,6 +417,7 @@ def _sync_stack_active_page(
             page.setMinimumSize(0, 0)
             page.setMaximumSize(16777215, 16777215)
             page.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+    stack.setFixedWidth(content_width)
     stack.setCurrentIndex(active_index)
     stack.updateGeometry()
     if dlg.layout() is not None:

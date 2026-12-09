@@ -790,7 +790,7 @@ class SettingsView(QWidget):
             if acc_ids:
                 placeholders = ",".join("?" * len(acc_ids))
                 row = self.eb_service.conn.execute(
-                    f"SELECT COUNT(*) as cnt FROM transactions WHERE account_id IN ({placeholders})",
+                    f"SELECT COUNT(*) as cnt FROM transactions WHERE account_id IN ({placeholders})",  # noqa: S608
                     acc_ids,
                 ).fetchone()
                 tx_count = row["cnt"] if row else 0

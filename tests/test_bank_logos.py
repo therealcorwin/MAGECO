@@ -1,8 +1,7 @@
 """Tests unitaires pour le gestionnaire de logos bancaires et le délégué d'affichage."""
-import sqlite3
-from PySide6.QtCore import QModelIndex, QRect, Qt
+from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QIcon, QPainter, QPixmap
-from PySide6.QtWidgets import QApplication, QStyleOptionViewItem, QTableWidget, QTableWidgetItem
+from PySide6.QtWidgets import QStyleOptionViewItem, QTableWidget, QTableWidgetItem
 
 from mageco.db.database import Database
 from mageco.db.repositories.account_repo import AccountRepository

@@ -174,7 +174,7 @@ class TransactionService:
             chunk = ids[i : i + chunk_size]
             placeholders = ",".join("?" * len(chunk))
             rows = self.conn.execute(
-                f"SELECT DISTINCT account_id FROM transactions WHERE id IN ({placeholders})",
+                f"SELECT DISTINCT account_id FROM transactions WHERE id IN ({placeholders})",  # noqa: S608
                 chunk,
             ).fetchall()
             for r in rows:

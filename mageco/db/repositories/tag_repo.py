@@ -69,7 +69,7 @@ class TagRepository:
                     FROM transaction_tags tt
                     JOIN tags t ON tt.tag_id = t.id
                     WHERE tt.transaction_id IN ({placeholders})
-                    ORDER BY t.name ASC""",
+                    ORDER BY t.name ASC""",  # noqa: S608
                 chunk,
             ).fetchall()
             for r in rows:
