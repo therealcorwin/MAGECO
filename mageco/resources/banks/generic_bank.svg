@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2" />
+  <!-- Fronton du temple -->
+  <polygon points="32,14 16,24 48,24" fill="#38BDF8" />
+  <rect x="18" y="26" width="28" height="3" rx="1" fill="#FFFFFF" />
+  <!-- 4 Colonnes -->
+  <rect x="20" y="31" width="3.5" height="15" rx="1" fill="#38BDF8" />
+  <rect x="27" y="31" width="3.5" height="15" rx="1" fill="#38BDF8" />
+  <rect x="34" y="31" width="3.5" height="15" rx="1" fill="#38BDF8" />
+  <rect x="41" y="31" width="3.5" height="15" rx="1" fill="#38BDF8" />
+  <rect x="16" y="48" width="32" height="4" rx="1.5" fill="#FFFFFF" />
+</svg>

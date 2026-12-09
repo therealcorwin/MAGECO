@@ -1,0 +1,5 @@
+"Date","Payee","Account number","Transaction type","Payment reference","Amount (EUR)","Amount (Foreign Currency)","Type Foreign Currency","Exchange Rate"
+"2026-10-14","SPOTIFY","","MasterCard Payment","","-9.99","","",""
+"2026-10-12","AMAZON EU","","MasterCard Payment","Commande livre","-34.50","","",""
+"2026-10-05","PAUL MARTIN","FR76123456789","Income","Remboursement resto","25.00","","",""
+

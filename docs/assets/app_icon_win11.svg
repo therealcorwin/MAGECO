@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Dégradé Toiture Windows 11 Concept 4 -->
+    <linearGradient id="win_roof_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- Dégradés Barres Financières -->
+    <linearGradient id="win_bar_emerald" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="win_bar_blue" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Fond Squircle Windows 11 Fluent -->
+    <linearGradient id="win_bg_fluent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="60%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B0F19" />
+    </linearGradient>
+
+    <!-- Reflet supérieur verre acrylique -->
+    <linearGradient id="win_acrylic_reflection" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- Ombre Windows 11 Elevation -->
+    <filter id="win_shadow_elevation" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000000" flood-opacity="0.6"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Lueur Concept 4 -->
+    <filter id="win_glow_emblem" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#38BDF8" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Ombre portée externe de l'icône Windows -->
+  <g filter="url(#win_shadow_elevation)">
+    <!-- Fond Squircle Windows 11 (440x440 centré avec rx=110) -->
+    <rect x="36" y="36" width="440" height="440" rx="110" fill="url(#win_bg_fluent)" stroke="#334155" stroke-width="2.5" />
+    
+    <!-- Rebord biseauté fin intérieur -->
+    <rect x="38" y="38" width="436" height="436" rx="108" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+    
+    <!-- Reflet acrylique supérieur -->
+    <rect x="38" y="38" width="436" height="200" rx="108" fill="url(#win_acrylic_reflection)" />
+  </g>
+
+  <!-- Halo lumineux subtil sous le symbole -->
+  <circle cx="256" cy="256" r="140" fill="#38BDF8" opacity="0.14" filter="blur(30px)" />
+
+  <!-- Symbole Concept 4 officiel -->
+  <g filter="url(#win_glow_emblem)">
+    <!-- Toiture protectrice -->
+    <path d="M 108 245 L 256 122 L 404 245" 
+          fill="none" stroke="url(#win_roof_grad)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Cheminée contemporaine -->
+    <path d="M 342 178 L 342 142 L 374 142 L 374 205" 
+          fill="none" stroke="url(#win_roof_grad)" stroke-width="12" stroke-linecap="round" opacity="0.65" />
+
+    <!-- 4 Barres de croissance financière -->
+    <rect x="156" y="278" width="38" height="92" rx="12" fill="url(#win_bar_blue)" opacity="0.8" />
+    <rect x="212" y="222" width="38" height="148" rx="12" fill="url(#win_bar_blue)" />
+    <rect x="268" y="174" width="38" height="196" rx="12" fill="url(#win_bar_emerald)" />
+    <rect x="324" y="246" width="38" height="124" rx="12" fill="url(#win_bar_blue)" opacity="0.85" />
+
+    <!-- Trajectoire dynamique pointillée -->
+    <path d="M 140 300 Q 235 205, 376 150" 
+          fill="none" stroke="#38BDF8" stroke-width="7" stroke-dasharray="10 10" opacity="0.7" />
+
+    <!-- Balise culminante verte émeraude -->
+    <circle cx="376" cy="150" r="13" fill="#10B981" stroke="#FFFFFF" stroke-width="3.5" />
+  </g>
+</svg>

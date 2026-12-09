@@ -1,0 +1,38 @@
+[project]
+name = "mageco"
+version = "0.1.0"
+description = "Application de suivi de comptes et gestion financière personnelle"
+authors = [{ name = "therealcorwin" }]
+license = "GPL-3.0-only"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "PySide6>=6.8",
+    "chardet>=7.0",
+    "matplotlib>=3.11",
+    "pyjwt (>=2.15.1,<3.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "cryptography (>=50.0.2,<51.0.0)",
+    "ofxtools (>=1.2.0,<2.0.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "pytest-qt>=4.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+mageco = "mageco.app:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "mageco" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"

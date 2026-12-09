@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 640" width="1920" height="640">
+  <defs>
+    <!-- Dégradé Widescreen Hero -->
+    <linearGradient id="bg_web_banner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060911" />
+      <stop offset="40%" stop-color="#0B132B" />
+      <stop offset="80%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+
+    <!-- Dégradé Toiture & Barres Concept 4 -->
+    <linearGradient id="roof_grad_web" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="bar_emerald_web" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="bar_blue_web" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Dégradé Bouton CTA Principal -->
+    <linearGradient id="btn_grad_cta" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+
+    <!-- Filtres -->
+    <filter id="glow_web_logo" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="18" flood-color="#38BDF8" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glass_shadow_web" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="40" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+
+    <!-- Motif Géométrique Cyber -->
+    <pattern id="dot_grid_web" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#334155" opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <!-- Fond général sombre et technologique -->
+  <rect width="1920" height="640" fill="url(#bg_web_banner)" />
+  <rect width="1920" height="640" fill="url(#dot_grid_web)" />
+
+  <!-- Nuages de lumière dynamiques -->
+  <circle cx="280" cy="240" r="450" fill="#38BDF8" opacity="0.10" filter="blur(80px)" />
+  <circle cx="1600" cy="280" r="500" fill="#7C3AED" opacity="0.12" filter="blur(90px)" />
+  <circle cx="1100" cy="500" r="400" fill="#10B981" opacity="0.08" filter="blur(75px)" />
+
+  <!-- ================= COLONNE GAUCHE : HERO BRANDING & CTAs ================= -->
+  <!-- Badge Pill -->
+  <g transform="translate(140, 75)">
+    <rect width="360" height="36" rx="18" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.6" />
+    <circle cx="20" cy="18" r="5.5" fill="#10B981" />
+    <text x="36" y="23" font-family="'Segoe UI', -apple-system, sans-serif" font-size="12" font-weight="800" fill="#F8FAFC" letter-spacing="2">FINTECH SOUVERAINE &amp; LOCALE</text>
+  </g>
+
+  <!-- Logo MAGECO + Toiture Concept 4 -->
+  <g transform="translate(140, 140)">
+    <g filter="url(#glow_web_logo)">
+      <!-- Toiture de maison protectrice -->
+      <path d="M 12 75 L 56 34 L 100 75" fill="none" stroke="url(#roof_grad_web)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 82 52 L 82 42 L 91 42 L 91 61" fill="none" stroke="url(#roof_grad_web)" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+      <!-- Barres financières -->
+      <rect x="25" y="85" width="10" height="30" rx="3.5" fill="url(#bar_blue_web)" opacity="0.8" />
+      <rect x="41" y="66" width="10" height="49" rx="3.5" fill="url(#bar_blue_web)" />
+      <rect x="57" y="50" width="10" height="65" rx="3.5" fill="url(#bar_emerald_web)" />
+      <rect x="73" y="74" width="10" height="41" rx="3.5" fill="url(#bar_blue_web)" opacity="0.85" />
+      <circle cx="100" cy="44" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />
+    </g>
+
+    <!-- Texte MAGECO -->
+    <text x="135" y="88" font-family="'Segoe UI', -apple-system, sans-serif" font-size="68" font-weight="900" fill="#FFFFFF" letter-spacing="4">MAGECO</text>
+    <text x="137" y="118" font-family="'Segoe UI', -apple-system, sans-serif" font-size="17" font-weight="700" fill="#38BDF8" letter-spacing="6">PATRIMOINE &amp; GESTION FINANCIÈRE</text>
+  </g>
+
+  <!-- Titre & Slogan d'accroche -->
+  <text x="140" y="325" font-family="'Segoe UI', -apple-system, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" width="850">
+    Prenez le contrôle souverain de votre argent, de vos budgets et de vos investissements.
+  </text>
+  <text x="140" y="365" font-family="'Segoe UI', -apple-system, sans-serif" font-size="17" font-weight="400" fill="#94A3B8">
+    Une application de bureau moderne, ultra-rapide et sécurisée, sans aucun intermédiaire cloud non désiré.
+  </text>
+
+  <!-- Badges caractéristiques -->
+  <g transform="translate(140, 415)" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14" fill="#CBD5E1">
+    <text x="0" y="0">🛡️ <tspan fill="#FFFFFF" font-weight="600">Confidentialité totale</tspan> (Base SQLite locale)</text>
+    <text x="280" y="0">🌐 <tspan fill="#FFFFFF" font-weight="600">Open Banking DSP2</tspan> (Enable Banking)</text>
+    <text x="560" y="0">🤖 <tspan fill="#FFFFFF" font-weight="600">Assistant IA &amp; MCP</tspan> (Claude, Cursor, Antigravity)</text>
+  </g>
+
+  <!-- Boutons CTA d'action -->
+  <g transform="translate(140, 480)">
+    <!-- Bouton Télécharger Windows -->
+    <rect width="280" height="56" rx="14" fill="url(#btn_grad_cta)" filter="url(#glow_web_logo)" />
+    <text x="140" y="35" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="middle">🪟 Télécharger pour Windows</text>
+
+    <!-- Bouton GitHub -->
+    <rect x="305" y="0" width="220" height="56" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+    <text x="415" y="35" font-family="'Segoe UI', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC" text-anchor="middle">⭐ Voir sur GitHub</text>
+
+    <!-- Mention de gratuité -->
+    <text x="550" y="34" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">Version 1.0.0 • Gratuit &amp; Open Source</text>
+  </g>
+
+  <!-- ================= COLONNE DROITE : MOCKUP DASHBOARD 3D ================= -->
+  <g transform="translate(1120, 80)" filter="url(#glass_shadow_web)">
+    <!-- Carte Principale Glass Dashboard -->
+    <rect width="660" height="470" rx="26" fill="#111827" fill-opacity="0.88" stroke="#334155" stroke-width="1.5" />
+    <rect width="660" height="470" rx="26" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+    <!-- Barre supérieure de fenêtre -->
+    <g transform="translate(30, 24)">
+      <circle cx="10" cy="10" r="5.5" fill="#EF4444" />
+      <circle cx="30" cy="10" r="5.5" fill="#F59E0B" />
+      <circle cx="50" cy="10" r="5.5" fill="#10B981" />
+      <text x="80" y="15" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#94A3B8">MAGECO — Tableau de bord financier</text>
+
+      <!-- Pill Mode Discret -->
+      <rect x="490" y="0" width="110" height="26" rx="13" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <text x="510" y="17" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#38BDF8">👁️ Discret : OFF</text>
+    </g>
+
+    <!-- 3 Cartes KPIs en ligne -->
+    <g transform="translate(30, 70)">
+      <!-- KPI 1 : Patrimoine Net -->
+      <rect width="186" height="85" rx="14" fill="#1E293B" stroke="#2D3B55" stroke-width="1" />
+      <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#94A3B8">PATRIMOINE NET</text>
+      <text x="18" y="56" font-family="'Segoe UI', sans-serif" font-size="20" font-weight="900" fill="#34D399">142 850 €</text>
+      <text x="18" y="74" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#10B981">+4 250 € ce mois</text>
+
+      <!-- KPI 2 : Épargne & Liquidités -->
+      <g transform="translate(206, 0)">
+        <rect width="186" height="85" rx="14" fill="#1E293B" stroke="#2D3B55" stroke-width="1" />
+        <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#94A3B8">ÉPARGNE DISPONIBLE</text>
+        <text x="18" y="56" font-family="'Segoe UI', sans-serif" font-size="20" font-weight="900" fill="#38BDF8">27 770 €</text>
+        <text x="18" y="74" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#60A5FA">4 comptes connectés</text>
+      </g>
+
+      <!-- KPI 3 : Budgets du mois -->
+      <g transform="translate(412, 0)">
+        <rect width="186" height="85" rx="14" fill="#1E293B" stroke="#2D3B55" stroke-width="1" />
+        <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#94A3B8">BUDGET MENSUEL</text>
+        <text x="18" y="56" font-family="'Segoe UI', sans-serif" font-size="20" font-weight="900" fill="#F8FAFC">68 %</text>
+        <text x="18" y="74" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#F59E0B">780 € restants</text>
+      </g>
+    </g>
+
+    <!-- Zone Graphique / Diagramme de Flux (Sankey Mockup) -->
+    <g transform="translate(30, 180)">
+      <rect width="600" height="150" rx="16" fill="#0B132B" stroke="#1E293B" stroke-width="1" />
+      <text x="20" y="28" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#94A3B8">FLUX DE TRÉSORERIE &amp; SANKEY (CASHFLOW)</text>
+
+      <!-- Courbes de flux Sankey stylisées -->
+      <path d="M 40 70 C 150 70, 220 50, 320 50 S 480 40, 560 40" fill="none" stroke="#38BDF8" stroke-width="18" opacity="0.6" stroke-linecap="round" />
+      <path d="M 40 90 C 150 90, 220 85, 320 85 S 480 95, 560 95" fill="none" stroke="#10B981" stroke-width="14" opacity="0.65" stroke-linecap="round" />
+      <path d="M 40 110 C 150 110, 220 120, 320 120 S 480 135, 560 135" fill="none" stroke="#8B5CF6" stroke-width="10" opacity="0.55" stroke-linecap="round" />
+
+      <!-- Légendes -->
+      <text x="40" y="60" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Revenus (+4 500 €)</text>
+      <text x="560" y="32" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="end">Logement &amp; Fixes</text>
+      <text x="560" y="85" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#10B981" text-anchor="end">Épargne (+1 200 €)</text>
+      <text x="560" y="130" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#C084FC" text-anchor="end">Loisirs &amp; Vie</text>
+    </g>
+
+    <!-- Dernières Opérations Automatiquement Catégorisées -->
+    <g transform="translate(30, 350)" font-family="'Segoe UI', sans-serif">
+      <text x="0" y="0" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">CATÉGORISATION INTELLIGENTE EN TEMPS RÉEL</text>
+      
+      <!-- Ligne 1 -->
+      <g transform="translate(0, 14)">
+        <rect width="290" height="38" rx="8" fill="#161F30" />
+        <text x="14" y="24" font-size="12" font-weight="600" fill="#E2E8F0">🛒 Carrefour Market</text>
+        <text x="275" y="24" font-size="12" font-weight="700" fill="#F87171" text-anchor="end">- 64,80 €</text>
+      </g>
+      
+      <!-- Ligne 2 -->
+      <g transform="translate(310, 14)">
+        <rect width="290" height="38" rx="8" fill="#161F30" />
+        <text x="14" y="24" font-size="12" font-weight="600" fill="#E2E8F0">⚡ EDF Électricité</text>
+        <text x="275" y="24" font-size="12" font-weight="700" fill="#F87171" text-anchor="end">- 89,20 €</text>
+      </g>
+      
+      <!-- Ligne 3 -->
+      <g transform="translate(0, 58)">
+        <rect width="290" height="38" rx="8" fill="#161F30" />
+        <text x="14" y="24" font-size="12" font-weight="600" fill="#E2E8F0">💼 Virement Salaire</text>
+        <text x="275" y="24" font-size="12" font-weight="700" fill="#34D399" text-anchor="end">+ 3 450,00 €</text>
+      </g>
+
+      <!-- Ligne 4 -->
+      <g transform="translate(310, 58)">
+        <rect width="290" height="38" rx="8" fill="#161F30" />
+        <text x="14" y="24" font-size="12" font-weight="600" fill="#E2E8F0">📈 Dividendes PEA</text>
+        <text x="275" y="24" font-size="12" font-weight="700" fill="#34D399" text-anchor="end">+ 142,50 €</text>
+      </g>
+    </g>
+  </g>
+</svg>
