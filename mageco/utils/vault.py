@@ -1114,14 +1114,16 @@ class VaultManager:
         raw_path = (_get_setting(conn, _LEGACY_EB_KEY_PATH_SETTING) or "").strip()
         if not existing_enc and raw_path and raw_path != ENCRYPTED_KEY_PLACEHOLDER:
             pem_content: str | None = None
-            candidate_file = Path(raw_path)
-            if candidate_file.is_file():
+            if "PRIVATE KEY" in raw_path or "\n" in raw_path:
+                if "PRIVATE KEY" in raw_path:
+                    pem_content = raw_path
+            else:
+                candidate_file = Path(raw_path)
                 try:
-                    pem_content = candidate_file.read_text(encoding="utf-8").strip()
+                    if candidate_file.is_file():
+                        pem_content = candidate_file.read_text(encoding="utf-8").strip()
                 except OSError:
                     pem_content = None
-            elif "PRIVATE KEY" in raw_path:
-                pem_content = raw_path
 
             if pem_content:
                 _upsert_setting_no_commit(

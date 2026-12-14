@@ -52,10 +52,14 @@ class EnableBankingClient:
             return key_input
 
         key_str = key_input.strip()
-        # Si c'est un chemin existant sur le disque
-        potential_path = Path(key_str)
-        if potential_path.is_file():
-            return potential_path.read_bytes()
+        # Si c'est un chemin existant sur le disque (hors bloc PEM / chaîne multiligne)
+        if "PRIVATE KEY" not in key_str and "\n" not in key_str:
+            potential_path = Path(key_str)
+            try:
+                if potential_path.is_file():
+                    return potential_path.read_bytes()
+            except OSError:
+                pass
 
         return key_str.encode("utf-8")
 
@@ -299,13 +303,20 @@ class EnableBankingProvider(AbstractProvider):
         if isinstance(source, list):
             raw_txs = source
         else:
-            p = Path(source)
-            if p.is_file():
-                content = p.read_text(encoding="utf-8")
+            src_str = str(source)
+            is_existing_file = False
+            if "\n" not in src_str and not src_str.lstrip().startswith(("{", "[")):
+                p = Path(source)
+                try:
+                    is_existing_file = p.is_file()
+                except OSError:
+                    is_existing_file = False
+            if is_existing_file:
+                content = Path(source).read_text(encoding="utf-8")
                 data = json.loads(content)
                 raw_txs = data.get("transactions", data) if isinstance(data, dict) else data
             else:
-                data = json.loads(str(source))
+                data = json.loads(src_str)
                 raw_txs = data.get("transactions", data) if isinstance(data, dict) else data
 
         return self.parse_transactions(raw_txs, account)

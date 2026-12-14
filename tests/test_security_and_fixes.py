@@ -96,6 +96,15 @@ def test_enable_banking_csrf_state_and_url_validation():
         service.save_settings("app-id", pem, "sandbox", "http://192.168.1.50:8080/callback")
 
     service.save_settings("app-id", pem, "sandbox", "http://127.0.0.1:8913/callback")
+    assert service.is_configured() is True
+
+    # Régression Linux ENAMETOOLONG : une clé PEM brute sans '/' sur > 255 caractères ne doit jamais planter os.stat()
+    long_no_slash_pem = "-----BEGIN PRIVATE KEY-----\n" + ("A" * 400) + "\n-----END PRIVATE KEY-----"
+    service.save_settings("app-id", long_no_slash_pem, "sandbox", "http://127.0.0.1:8913/callback")
+    assert service.is_configured() is True
+    assert EnableBankingClient._load_private_key(long_no_slash_pem) == long_no_slash_pem.encode("utf-8")
+
+    service.save_settings("app-id", pem, "sandbox", "http://127.0.0.1:8913/callback")
     service._pending_oauth_state = "STATE_TOKEN_123"
     with pytest.raises(ValueError, match="CSRF"):
         service.complete_authorization("code-abc", "Banque", "FR", state="TAMPERED")

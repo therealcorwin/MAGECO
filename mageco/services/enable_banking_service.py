@@ -110,11 +110,15 @@ class EnableBankingService:
 
         vault_active = VaultManager.is_unlocked() or VaultManager.is_initialized(self.conn)
         pem_content: str | None = None
-        key_file = Path(clean_key)
-        if key_file.is_file():
-            pem_content = key_file.read_text(encoding="utf-8").strip()
-        elif "PRIVATE KEY" in clean_key:
-            pem_content = clean_key
+        if "PRIVATE KEY" in clean_key or "\n" in clean_key:
+            pem_content = clean_key if "PRIVATE KEY" in clean_key else None
+        else:
+            key_file = Path(clean_key)
+            try:
+                if key_file.is_file():
+                    pem_content = key_file.read_text(encoding="utf-8").strip()
+            except OSError:
+                pem_content = None
 
         if vault_active and pem_content:
             encrypted_pem = VaultManager.encrypt_text(pem_content)
@@ -134,10 +138,14 @@ class EnableBankingService:
             return True
         if not key_path:
             return False
-        p = Path(key_path)
-        if p.is_file():
+        if "BEGIN RSA PRIVATE KEY" in key_path or "BEGIN PRIVATE KEY" in key_path:
             return True
-        return "BEGIN RSA PRIVATE KEY" in key_path or "BEGIN PRIVATE KEY" in key_path
+        if "\n" in key_path:
+            return False
+        try:
+            return Path(key_path).is_file()
+        except OSError:
+            return False
 
     def _resolve_private_key(self) -> str:
         enc_key = self.settings_repo.get(ENCRYPTED_EB_KEY_SETTING)
